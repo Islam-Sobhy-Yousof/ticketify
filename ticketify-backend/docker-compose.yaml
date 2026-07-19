@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:latest
+    container_name: ticketify-db
+    ports:
+      - "5444:5432"
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: devpassword!
+      POSTGRES_USER: devuser
+      POSTGRES_DB: ticketifydb
+
+  adminer:
+    image: adminer:latest
+    container_name: ticketify-adminer
+    restart: always
+    ports:
+      - "8888:8080"
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:latest
+    container_name: keycloak-server
+    ports:
+      - "9090:8080"
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    volumes:
+      - keycloak-data:/opt/keycloak/data
+    command:
+      - start-dev
+
+volumes:
+  keycloak-data:
+    driver: local
